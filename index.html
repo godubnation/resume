@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人简历网站</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #182230;
+      --muted: #667085;
+      --line: #d9e0ea;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #e8efff;
+      --success-soft: #e8f6ef;
+      --success: #16794c;
+      --shadow: 0 16px 38px rgba(24, 34, 48, 0.08);
+      --radius: 8px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(217, 224, 234, 0.84);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(100% - 40px, var(--max-width));
+      min-height: 72px;
+      margin: 0 auto;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--text);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .nav-toggle span,
+    .nav-toggle::before,
+    .nav-toggle::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 4px auto;
+      border-radius: 99px;
+      background: currentColor;
+      content: "";
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .nav-toggle.is-open span {
+      opacity: 0;
+    }
+
+    .nav-toggle.is-open::before {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .nav-toggle.is-open::after {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 650;
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    #home {
+      padding: 0;
+    }
+
+    .section {
+      padding: 92px 0;
+    }
+
+    .section:nth-child(even) {
+      background: var(--surface);
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      min-height: min(720px, calc(100vh - 120px));
+      align-items: center;
+      gap: 64px;
+      padding: 72px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .hero h1 {
+      max-width: 720px;
+      margin: 22px 0 14px;
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .hero .subtitle {
+      margin: 0 0 20px;
+      color: #344054;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 720;
+      letter-spacing: 0;
+    }
+
+    .hero .summary {
+      max-width: 660px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 750;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 12px 22px rgba(37, 99, 235, 0.22);
+    }
+
+    .button.primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .button.secondary:hover {
+      border-color: #b8c3d3;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-panel {
+      position: relative;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .profile-card {
+      display: grid;
+      gap: 22px;
+    }
+
+    .avatar {
+      display: grid;
+      width: 112px;
+      height: 112px;
+      place-items: center;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #182230 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .profile-meta h2 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .profile-meta p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .quick-stats li {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfcfe;
+    }
+
+    .quick-stats strong {
+      display: block;
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .quick-stats span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(260px, 0.55fr);
+      gap: 42px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .text-block,
+    .info-list,
+    .project-card,
+    .timeline-item,
+    .contact-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .text-block {
+      padding: 28px;
+    }
+
+    .text-block p {
+      margin: 0;
+      color: #475467;
+      font-size: 16px;
+    }
+
+    .text-block p + p {
+      margin-top: 16px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 0;
+      padding: 8px 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .info-list span {
+      color: var(--muted);
+    }
+
+    .info-list strong {
+      text-align: right;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skill-tag {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 760;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .skill-tag::after {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+
+    .skill-tag:nth-child(3n)::after {
+      background: var(--success);
+    }
+
+    .skill-tag:hover {
+      transform: translateY(-3px);
+      border-color: #b8c3d3;
+      box-shadow: var(--shadow);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      display: flex;
+      min-height: 310px;
+      padding: 24px;
+      flex-direction: column;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: #b8c3d3;
+      box-shadow: var(--shadow);
+    }
+
+    .project-type {
+      display: inline-flex;
+      align-self: flex-start;
+      min-height: 28px;
+      align-items: center;
+      padding: 0 10px;
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      color: #344054;
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .project-card h3 {
+      margin: 18px 0 10px;
+      font-size: 21px;
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 20px 0 24px;
+      list-style: none;
+    }
+
+    .tech-list li {
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: #475467;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .project-card .button {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+      max-width: 850px;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px;
+    }
+
+    .timeline-date {
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .timeline-content h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .timeline-content p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      padding: 28px;
+    }
+
+    .contact-card h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .contact-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .contact-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 58px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 750;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .contact-links a:hover {
+      transform: translateY(-2px);
+      border-color: #b8c3d3;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-links span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .site-footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      background: var(--text);
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .about-grid,
+      .contact-layout,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        gap: 38px;
+        padding-top: 64px;
+      }
+
+      .profile-panel {
+        max-width: 520px;
+      }
+
+      .skills-grid,
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      html {
+        scroll-padding-top: 74px;
+      }
+
+      .nav {
+        width: min(100% - 28px, var(--max-width));
+        min-height: 64px;
+      }
+
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 64px;
+        right: 14px;
+        left: 14px;
+        display: none;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.is-open {
+        display: grid;
+      }
+
+      .nav-link {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .section {
+        padding: 66px 0;
+      }
+
+      .hero {
+        padding: 56px 0 48px;
+      }
+
+      .actions {
+        display: grid;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .quick-stats,
+      .skills-grid,
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .info-list li,
+      .footer-inner {
+        flex-direction: column;
+      }
+
+      .info-list strong {
+        text-align: left;
+      }
+
+      .contact-links a {
+        display: grid;
+        justify-items: start;
+        padding: 14px 16px;
+      }
+
+      .contact-links span {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#home" aria-label="返回首页">
+        <span class="brand-mark">YS</span>
+        <span>你的姓名</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="打开导航菜单" aria-controls="navLinks" aria-expanded="false">
+        <span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-link is-active" href="#home">首页</a></li>
+        <li><a class="nav-link" href="#about">关于我</a></li>
+        <li><a class="nav-link" href="#skills">技能</a></li>
+        <li><a class="nav-link" href="#portfolio">作品集</a></li>
+        <li><a class="nav-link" href="#experience">经历</a></li>
+        <li><a class="nav-link" href="#contact">联系方式</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section" id="home">
+      <div class="container hero">
+        <div>
+          <span class="eyebrow">Student Portfolio</span>
+          <h1>你的姓名</h1>
+          <p class="subtitle">AI 应用开发学习者 / 前端开发爱好者</p>
+          <p class="summary">
+            关注前端交互、AI 工具应用与产品原型设计，正在通过课程项目和个人作品持续积累从想法到落地的能力。
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#portfolio">查看作品集</a>
+            <a class="button secondary" href="#contact">联系我</a>
+          </div>
+        </div>
+
+        <aside class="profile-panel" aria-label="个人概览">
+          <div class="profile-card">
+            <div class="avatar" aria-hidden="true">YS</div>
+            <div class="profile-meta">
+              <h2>面向未来的创作者</h2>
+              <p>用清晰的页面、实用的工具和可验证的项目记录成长。</p>
+            </div>
+            <ul class="quick-stats">
+              <li>
+                <strong>3+</strong>
+                <span>课程项目</span>
+              </li>
+              <li>
+                <strong>7</strong>
+                <span>核心技能</span>
+              </li>
+              <li>
+                <strong>2026</strong>
+                <span>作品更新</span>
+              </li>
+              <li>
+                <strong>开放</strong>
+                <span>实习机会</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">About</p>
+            <h2 class="section-title">关于我</h2>
+          </div>
+          <p class="section-desc">这里可以替换成你的专业、学校、研究方向、社团经历或正在学习的技术方向。</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="text-block">
+            <p>
+              我是一名正在学习前端开发与 AI 应用开发的学生，喜欢把课堂知识转化为真实可用的小项目。当前重点关注网页布局、交互体验、组件化开发，以及如何用 AI 工具提升学习和创作效率。
+            </p>
+            <p>
+              在项目实践中，我注重需求理解、信息结构、视觉层级和代码可维护性。希望通过持续积累作品，逐步形成自己的技术方向与产品判断力。
+            </p>
+          </article>
+
+          <ul class="info-list" aria-label="个人信息">
+            <li><span>所在地</span><strong>中国 / 可远程协作</strong></li>
+            <li><span>学习方向</span><strong>前端开发、AI 应用</strong></li>
+            <li><span>关注领域</span><strong>产品原型、用户体验</strong></li>
+            <li><span>当前状态</span><strong>寻找实习与项目机会</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Skills</p>
+            <h2 class="section-title">技能</h2>
+          </div>
+          <p class="section-desc">用简洁标签展示当前掌握或正在提升的能力，后续可以按熟练程度继续细分。</p>
+        </div>
+
+        <div class="skills-grid" aria-label="技能列表">
+          <div class="skill-tag">HTML</div>
+          <div class="skill-tag">CSS</div>
+          <div class="skill-tag">JavaScript</div>
+          <div class="skill-tag">React</div>
+          <div class="skill-tag">Python</div>
+          <div class="skill-tag">AI Tools</div>
+          <div class="skill-tag">Prompt Engineering</div>
+          <div class="skill-tag">UI Prototyping</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Portfolio</p>
+            <h2 class="section-title">作品集</h2>
+          </div>
+          <p class="section-desc">项目卡片可替换为课程作业、个人练习、比赛作品或实习中可公开展示的成果。</p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="project-card">
+            <span class="project-type">Web App</span>
+            <h3>课程作品展示页</h3>
+            <p>为课程项目制作的响应式展示页面，包含项目背景、功能说明、视觉设计与成果截图区域。</p>
+            <ul class="tech-list">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <a class="button secondary" href="#">查看项目</a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-type">AI Tool</span>
+            <h3>AI 学习助手原型</h3>
+            <p>围绕学习资料整理与问答场景设计的轻量原型，探索提示词结构和信息摘要流程。</p>
+            <ul class="tech-list">
+              <li>Prompt</li>
+              <li>Python</li>
+              <li>AI Tools</li>
+            </ul>
+            <a class="button secondary" href="#">查看项目</a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-type">Dashboard</span>
+            <h3>个人任务看板</h3>
+            <p>用于管理学习计划和项目进度的静态看板，包含任务分组、状态展示和优先级标记。</p>
+            <ul class="tech-list">
+              <li>JavaScript</li>
+              <li>CSS Grid</li>
+              <li>UI Design</li>
+            </ul>
+            <a class="button secondary" href="#">查看项目</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Experience</p>
+            <h2 class="section-title">经历</h2>
+          </div>
+          <p class="section-desc">可以记录学习路径、项目节点、比赛经历或实习经历，让访客快速理解你的成长轨迹。</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">2026.03 - 至今</div>
+            <div class="timeline-content">
+              <h3>前端与 AI 应用学习</h3>
+              <p>系统学习 HTML、CSS、JavaScript 与 AI 工具使用方法，并完成多个可展示的小型项目。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">2025.09 - 2026.01</div>
+            <div class="timeline-content">
+              <h3>课程项目实践</h3>
+              <p>参与课程项目的需求梳理、页面设计和交互实现，积累从概念到作品发布的完整流程经验。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">2025.02 - 2025.08</div>
+            <div class="timeline-content">
+              <h3>个人作品积累</h3>
+              <p>通过练习页面、工具原型和作品集整理，逐步建立个人学习档案和项目复盘习惯。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Contact</p>
+            <h2 class="section-title">联系方式</h2>
+          </div>
+          <p class="section-desc">将下面链接替换成你的真实邮箱、GitHub、个人网站或社交媒体地址即可。</p>
+        </div>
+
+        <div class="contact-layout">
+          <article class="contact-card">
+            <h3>期待与你交流项目、实习或合作机会。</h3>
+            <p>欢迎通过邮箱或作品平台联系我。我会持续更新作品集，让这里成为展示学习成果和能力成长的窗口。</p>
+          </article>
+
+          <ul class="contact-links" aria-label="联系方式列表">
+            <li>
+              <a href="mailto:yourname@example.com">
+                邮箱
+                <span>yourname@example.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/yourname" target="_blank" rel="noopener">
+                GitHub
+                <span>github.com/yourname</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://example.com" target="_blank" rel="noopener">
+                个人网站
+                <span>example.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener">
+                社交媒体
+                <span>LinkedIn / 小红书 / 即刻</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 你的姓名</span>
+      <span>Personal Resume & Portfolio</span>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector("#navLinks");
+    const links = document.querySelectorAll(".nav-link");
+    const sections = document.querySelectorAll("main section[id]");
+
+    toggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      toggle.classList.toggle("is-open", isOpen);
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "关闭导航菜单" : "打开导航菜单");
+    });
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        toggle.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "打开导航菜单");
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        links.forEach((link) => {
+          link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+        });
+      });
+    }, {
+      rootMargin: "-45% 0px -45% 0px",
+      threshold: 0
+    });
+
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
